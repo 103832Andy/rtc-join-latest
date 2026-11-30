@@ -1,6 +1,6 @@
 // Local server.js relays /api same-origin; on GitHub Pages the Cloudflare Worker (worker/) does the relaying.
 const API = location.port ? 'api/livekit-token/' : 'https://rtc-join-latest-relay.103832.workers.dev/';
-const NAME = 'test';
+const NAME = 'test-' + Math.floor(1000 + Math.random() * 9000); // e.g. test-4821, so joiners are distinguishable
 
 document.getElementById('join-latest').addEventListener('click', async (e) => {
   e.preventDefault();
